@@ -113,3 +113,11 @@ export const analytics = {
   turnOn: "Count me",
   note: "The choice is kept in this browser and does not carry over to another device. Switching it off takes effect on the next page load: the counter simply isn't loaded, so Yandex doesn't even get a request.",
 };
+
+export const mcp: typeof Ru.mcp = {
+  title: "Connect to Claude",
+  text: "The link below is Curio's MCP server. Add it to Claude as a custom connector (Settings → Connectors → Add custom connector) and Claude can read your diary, tier list and backlog, and add entries when you ask. Works in other MCP clients too.",
+  copy: "Copy",
+  copied: "Copied",
+  warning: "The link is the key: whoever has it can read the diary. Don't post it anywhere.",
+};

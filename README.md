@@ -245,6 +245,27 @@ curl -H "authorization: Bearer $CRON_SECRET" "https://<app>/api/cron/poll?job=al
 What the tracker can't do: see a player with a private profile or in invisible
 mode — for them only the counter readings survive, with no session boundaries.
 
+## MCP server (Claude and other clients)
+
+Curio is also an MCP server, built into the same app — no separate process.
+Every account has its own link on the settings page:
+
+```
+https://<your-instance>/mcp/<token>
+```
+
+Add it to Claude as a custom connector (Settings → Connectors → Add custom
+connector) or to any client that speaks MCP over Streamable HTTP. The link is
+the key: it carries a signature made with `SESSION_SECRET`, so anyone holding
+it can read that person's journal. Rotating `SESSION_SECRET` revokes every
+link (and signs everyone out); bumping `MCP_TOKEN_VERSION` in
+`src/lib/mcp/token.ts` revokes only the links.
+
+Tools: `get_overview`, `get_journal`, `get_game`, `search_library`,
+`get_backlog`, `get_recommendations`, `get_recent_activity` read; `add_journal_entry`
+and `set_tier` write into the journal, the same way the impression sheet does.
+None of them spends the person's model key — the client is a model already.
+
 ## Privacy
 
 What is stored, where it goes and how to delete all of it — in
